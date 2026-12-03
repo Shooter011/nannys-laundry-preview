@@ -34,3 +34,20 @@
 /general-8-1 /laundry-pickup-delivery-lees-summit-mo 301
 /general-clean /laundry-terms-of-service 301
 /our-story /meet-nanny 301
+
+# --- LAUNCH ADDITION (Pay Link continuity) — keep commented until flip day ---
+# Wix Pay Link checkouts are served by Wix at /_paylink/<id> on the site's Wix
+# domain. Before flipping www/apex DNS to this host: connect a subdomain
+# (suggested: pay.nannyslaundry.com) to the Wix site as its primary Wix domain,
+# verify https://pay.nannyslaundry.com/_paylink/AZ0nFOxk serves the $35 checkout,
+# then uncomment the rule below so every existing Pay Link URL keeps working.
+# 302 (not 301) on purpose: the target is an operational detail and 301s are
+# cached hard by browsers.
+# --- 2026-12-01: original Pay Links (minted under www) died on the pay domain.
+/_paylink/AZ44rKJl https://pay.nannyslaundry.com/_paylink/qjaMHn68RZG8 302
+/_paylink/AZ0nFOxk https://pay.nannyslaundry.com/_paylink/Su-nxXZ0R63U 302
+/_paylink/AZ0nJCi- https://pay.nannyslaundry.com/_paylink/OrwQYOuQwkNY 302
+/_paylink/AZ0nKE3x https://pay.nannyslaundry.com/_paylink/f8lLM7X09Hkr 302
+/_paylink/AZ2uI-rX https://pay.nannyslaundry.com/_paylink/PnNeWmaRIyWT 302
+/_paylink/AZ2uLKkF https://pay.nannyslaundry.com/_paylink/Uw3peB5SOOXt 302
+/_paylink/* https://pay.nannyslaundry.com/_paylink/:splat 302
